@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thoughts Space</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins;
+}
+
+body{
+background:linear-gradient(135deg,#667eea,#764ba2);
+min-height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+color:white;
+}
+
+header{
+width:100%;
+text-align:center;
+padding:30px;
+font-size:32px;
+font-weight:600;
+letter-spacing:2px;
+}
+
+.container{
+width:90%;
+max-width:700px;
+}
+
+.post-box{
+background:white;
+padding:20px;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+margin-bottom:20px;
+}
+
+.post-box textarea{
+width:100%;
+border:none;
+outline:none;
+resize:none;
+font-size:16px;
+height:80px;
+}
+
+.post-box button{
+margin-top:10px;
+background:#667eea;
+color:white;
+border:none;
+padding:10px 20px;
+border-radius:8px;
+cursor:pointer;
+font-size:15px;
+}
+
+.post-box button:hover{
+background:#5a6be0;
+}
+
+.posts{
+margin-top:20px;
+}
+
+.post{
+background:white;
+color:#333;
+padding:18px;
+border-radius:10px;
+margin-bottom:15px;
+box-shadow:0 8px 18px rgba(0,0,0,0.15);
+animation:fade 0.5s;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(10px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+footer{
+margin-top:40px;
+padding:20px;
+font-size:14px;
+opacity:0.8;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>💭 Thoughts Space</header>
+
+<div class="container">
+
+<div class="post-box">
+<textarea id="thought" placeholder="Write your thoughts here..."></textarea>
+<button onclick="postThought()">Post Thought</button>
+</div>
+
+<div class="posts" id="posts"></div>
+
+</div>
+
+<footer>
+Made with ❤️ | Your Thoughts Matter
+</footer>
+
+<script>
+
+function postThought(){
+
+let text=document.getElementById("thought").value;
+
+if(text.trim()=="") return;
+
+let post=document.createElement("div");
+post.className="post";
+post.innerText=text;
+
+document.getElementById("posts").prepend(post);
+
+document.getElementById("thought").value="";
+}
+
+</script>
+
+</body>
+</html>
